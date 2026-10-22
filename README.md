@@ -1,6 +1,6 @@
-🛒 Inventory Management System (C)
+Inventory Management System (C)
 
-📌 Description
+Description
 A console-based inventory management system written in C.
 This program allows users to:
 - Add items
@@ -12,7 +12,7 @@ This program allows users to:
 - Save and load data from file
 
 
-🛠️ Concepts Used
+Concepts Used
 
 - Structures
 - Dynamic Memory (malloc, realloc)
@@ -21,13 +21,13 @@ This program allows users to:
 - Arrays and Strings
 
 
-▶️ How to Run
+How to Run
 Compile:
-gcc main.c -o app
+gcc Inventory_Management_System.c -o app
 
 Run:
 ./app
 
 
-📂 File Storage
+File Storage
 - Data is stored in "data.txt"

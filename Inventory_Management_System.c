@@ -39,7 +39,7 @@ void resize() {
     Item *temp = realloc(items, capacity * sizeof(Item));
 
     if (temp == NULL) {
-        printf("❌ Memory allocation failed!\n");
+        printf("Memory allocation failed!\n");
         exit(1);
     }
 
@@ -55,26 +55,26 @@ void addItem() {
 
     printf("Enter price: ");
     if (scanf("%f", &items[count].price) != 1 || items[count].price < 0) {
-        printf("❌ Invalid price!\n");
+        printf("Invalid price!\n");
         clearInput();
         return;
     }
 
     printf("Enter quantity: ");
     if (scanf("%d", &items[count].quantity) != 1 || items[count].quantity < 0) {
-        printf("❌ Invalid quantity!\n");
+        printf("Invalid quantity!\n");
         clearInput();
         return;
     }
 
     count++;
-    printf("✅ Item added successfully!\n");
+    printf("Item added successfully!\n");
 }
 
 // ---------- VIEW ----------
 void viewItems() {
     if (count == 0) {
-        printf("⚠️ No items available!\n");
+        printf("No items available!\n");
         return;
     }
 
@@ -96,7 +96,7 @@ void searchItem() {
 
     for (int i = 0; i < count; i++) {
         if (strcmp(items[i].name, search) == 0) {
-            printf("✅ Found: %s | Price: %.2f | Qty: %d\n",
+            printf("Found: %s | Price: %.2f | Qty: %d\n",
                    items[i].name,
                    items[i].price,
                    items[i].quantity);
@@ -104,7 +104,7 @@ void searchItem() {
         }
     }
 
-    printf("❌ Item not found!\n");
+    printf("Item not found!\n");
 }
 
 // ---------- UPDATE ----------
@@ -113,7 +113,7 @@ void updateItem() {
 
     printf("Enter item number to update: ");
     if (scanf("%d", &pos) != 1 || pos < 1 || pos > count) {
-        printf("❌ Invalid input!\n");
+        printf("Invalid input!\n");
         clearInput();
         return;
     }
@@ -123,19 +123,19 @@ void updateItem() {
 
     printf("Enter new price: ");
     if (scanf("%f", &items[pos - 1].price) != 1 || items[pos - 1].price < 0) {
-        printf("❌ Invalid price!\n");
+        printf("Invalid price!\n");
         clearInput();
         return;
     }
 
     printf("Enter new quantity: ");
     if (scanf("%d", &items[pos - 1].quantity) != 1 || items[pos - 1].quantity < 0) {
-        printf("❌ Invalid quantity!\n");
+        printf("Invalid quantity!\n");
         clearInput();
         return;
     }
 
-    printf("✏️ Item updated!\n");
+    printf("Item updated!\n");
 }
 
 // ---------- DELETE ----------
@@ -144,7 +144,7 @@ void deleteItem() {
 
     printf("Enter item number to delete: ");
     if (scanf("%d", &pos) != 1 || pos < 1 || pos > count) {
-        printf("❌ Invalid input!\n");
+        printf("Invalid input!\n");
         clearInput();
         return;
     }
@@ -154,7 +154,7 @@ void deleteItem() {
     }
 
     count--;
-    printf("🗑️ Item deleted!\n");
+    printf("Item deleted!\n");
 }
 
 // ---------- TOTAL VALUE ----------
@@ -165,7 +165,7 @@ void totalValue() {
         total += items[i].price * items[i].quantity;
     }
 
-    printf("💰 Total Inventory Value: %.2f\n", total);
+    printf("Total Inventory Value: %.2f\n", total);
 }
 
 // ---------- SAVE ----------
@@ -173,7 +173,7 @@ void save() {
     FILE *fp = fopen(FILE_NAME, "w");
 
     if (fp == NULL) {
-        printf("❌ Error saving file!\n");
+        printf("Error saving file!\n");
         return;
     }
 
@@ -213,7 +213,7 @@ void load() {
 // ---------- MENU ----------
 void menu() {
     printf("\n==============================\n");
-    printf(" 🛒 INVENTORY MANAGEMENT SYSTEM\n");
+    printf(" INVENTORY MANAGEMENT SYSTEM\n");
     printf("==============================\n");
     printf("1. Add Item\n");
     printf("2. View Items\n");
@@ -231,7 +231,7 @@ int main() {
 
     items = malloc(capacity * sizeof(Item));
     if (items == NULL) {
-        printf("❌ Memory allocation failed!\n");
+        printf("Memory allocation failed!\n");
         return 1;
     }
 
@@ -242,7 +242,7 @@ int main() {
         printf("Enter choice: ");
 
         if (scanf("%d", &choice) != 1) {
-            printf("❌ Invalid input!\n");
+            printf("Invalid input!\n");
             clearInput();
             continue;
         }
@@ -257,10 +257,10 @@ int main() {
             case 7:
                 save();
                 free(items);
-                printf("👋 Goodbye!\n");
+                printf("Goodbye!\n");
                 return 0;
             default:
-                printf("❌ Invalid choice!\n");
+                printf("Invalid choice!\n");
         }
     }
 }
