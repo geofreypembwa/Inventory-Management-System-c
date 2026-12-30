@@ -30,7 +30,9 @@ void clearInput();
 
 // ---------- CLEAR INPUT BUFFER ----------
 void clearInput() {
-    while (getchar() != '\n');
+    int ch;
+    while ((ch = getchar()) != '\n' && ch != EOF) {
+    }
 }
 
 // ---------- RESIZE MEMORY ----------
@@ -51,7 +53,11 @@ void addItem() {
     if (count == capacity) resize();
 
     printf("Enter item name: ");
-    scanf(" %[^\n]", items[count].name);
+    if (scanf(" %49[^\n]", items[count].name) != 1) {
+        printf("Invalid name!\n");
+        clearInput();
+        return;
+    }
 
     printf("Enter price: ");
     if (scanf("%f", &items[count].price) != 1 || items[count].price < 0) {
@@ -92,7 +98,11 @@ void viewItems() {
 void searchItem() {
     char search[MAX_NAME];
     printf("Enter item name: ");
-    scanf(" %[^\n]", search);
+    if (scanf(" %49[^\n]", search) != 1) {
+        printf("Invalid name!\n");
+        clearInput();
+        return;
+    }
 
     for (int i = 0; i < count; i++) {
         if (strcmp(items[i].name, search) == 0) {
@@ -119,7 +129,11 @@ void updateItem() {
     }
 
     printf("Enter new name: ");
-    scanf(" %[^\n]", items[pos - 1].name);
+    if (scanf(" %49[^\n]", items[pos - 1].name) != 1) {
+        printf("Invalid name!\n");
+        clearInput();
+        return;
+    }
 
     printf("Enter new price: ");
     if (scanf("%f", &items[pos - 1].price) != 1 || items[pos - 1].price < 0) {
@@ -188,19 +202,43 @@ void save() {
 }
 
 // ---------- LOAD ----------
+// Each saved line has the form:  <name> <price> <quantity>
+// Names can contain spaces, so read from the end of the line.
 void load() {
     FILE *fp = fopen(FILE_NAME, "r");
 
     if (fp == NULL) return;
 
-    char name[MAX_NAME];
-    float price;
-    int quantity;
+    char line[256];
 
-    while (fscanf(fp, " %[^\n] %f %d", name, &price, &quantity) == 3) {
+    while (fgets(line, sizeof(line), fp) != NULL) {
+        // remove the trailing newline
+        line[strcspn(line, "\r\n")] = '\0';
+
+        if (line[0] == '\0') continue;
+
+        // Last space separates the name from the quantity
+        char *last = strrchr(line, ' ');
+        if (last == NULL) continue;
+        int quantity = atoi(last + 1);
+        *last = '\0';
+
+        // Previous space separates the name from the price
+        char *prev = strrchr(line, ' ');
+        if (prev == NULL) continue;
+        float price = (float)atof(prev + 1);
+        *prev = '\0';
+
+        if (line[0] == '\0') continue;
+
+        if (strlen(line) >= MAX_NAME) {
+            printf("Skipping saved item: name is too long.\n");
+            continue;
+        }
+
         if (count == capacity) resize();
 
-        strcpy(items[count].name, name);
+        strcpy(items[count].name, line);
         items[count].price = price;
         items[count].quantity = quantity;
 
@@ -241,7 +279,15 @@ int main() {
         menu();
         printf("Enter choice: ");
 
-        if (scanf("%d", &choice) != 1) {
+        int status = scanf("%d", &choice);
+        if (status == EOF) {
+            // input ended (Ctrl+D or pipe closed): stop cleanly
+            save();
+            free(items);
+            printf("\nGoodbye!\n");
+            return 0;
+        }
+        if (status != 1) {
             printf("Invalid input!\n");
             clearInput();
             continue;
