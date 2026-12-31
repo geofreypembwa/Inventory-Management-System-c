@@ -31,3 +31,11 @@ Run:
 
 File Storage
 - Data is stored in "data.txt"
+
+Tests
+
+Run the test script:
+
+    ./run_tests.sh
+
+It needs only bash and gcc. It compiles Inventory_Management_System.c with -Wall -Wextra -std=c11, then tests add, view, update, delete, save, reload after restart, end of input and invalid menu input. It prints one PASS or FAIL line and exits non-zero if a test fails. The tests run in a temporary folder, so data.txt in the repo is not changed.
